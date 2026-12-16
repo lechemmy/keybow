@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keybow 2040 Configurator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Keybow 2040 Configurator</h1>
+    <div class="actions">
+      <button id="btn-new" title="Start again from the default layout">New</button>
+      <button id="btn-open" title="Open a saved .json layout">Open…</button>
+      <button id="btn-save" title="Save this layout as a .json file">Save…</button>
+      <button id="btn-download" title="Download code.py and keybow_config.json to copy by hand">Download files</button>
+      <button id="btn-write" class="primary" title="Write straight to the CIRCUITPY drive (Chrome or Edge)">Write to Keybow</button>
+      <input type="file" id="file-open" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main class="layout">
+    <section class="board-area">
+      <nav class="layer-tabs" id="layer-tabs" aria-label="Layers"></nav>
+
+      <div class="layer-settings">
+        <label>Layer name <input id="layer-name" maxlength="32"></label>
+        <label>Layer colour <input type="color" id="layer-colour"></label>
+        <button id="btn-remove-layer" class="subtle">Remove layer</button>
+      </div>
+
+      <div class="device" id="device">
+        <div class="usb" id="usb">USB-C</div>
+        <div class="grid" id="grid" role="grid" aria-label="Keys"></div>
+      </div>
+      <p class="hint">Click a key to edit it. Grey keys do nothing. Coloured keys show the LED colour for this layer.</p>
+    </section>
+
+    <aside class="editor" id="editor">
+      <h2 id="editor-title">Key</h2>
+
+      <label class="field">Action
+        <select id="action-type">
+          <option value="none">Nothing</option>
+          <option value="key">Keyboard shortcut</option>
+          <option value="media">Media / system key</option>
+          <option value="layer">Switch to layer (on press)</option>
+          <option value="momentary">Layer while held</option>
+          <option value="cycle">Next layer (cycle)</option>
+          <option value="transparent">Same as the layer underneath</option>
+        </select>
+      </label>
+
+      <div id="panel-key" class="panel">
+        <div class="capture" id="capture" tabindex="0" role="button" aria-label="Record a shortcut">
+          <span id="capture-text">Click here, then press the shortcut</span>
+        </div>
+        <p class="hint small">Some shortcuts such as ⌘Q, ⌘W and ⌘Tab are caught by the browser or macOS. Pick those below instead.</p>
+        <div class="mods" id="mods"></div>
+        <label class="field">Key
+          <select id="key-select"></select>
+        </label>
+      </div>
+
+      <div id="panel-media" class="panel">
+        <label class="field">Media key
+          <select id="media-select"></select>
+        </label>
+      </div>
+
+      <div id="panel-layer" class="panel">
+        <label class="field">Layer
+          <select id="layer-select"></select>
+        </label>
+      </div>
+
+      <p id="type-help" class="hint small"></p>
+
+      <hr>
+      <label class="field">Label (optional)
+        <input id="key-label" maxlength="24" placeholder="Shown on this screen only">
+      </label>
+      <div class="field row">
+        <label><input type="checkbox" id="key-colour-auto"> Automatic colour</label>
+        <input type="color" id="key-colour">
+      </div>
+      <div class="row buttons">
+        <button id="btn-copy-key" class="subtle">Copy</button>
+        <button id="btn-paste-key" class="subtle">Paste</button>
+        <button id="btn-clear-key" class="subtle">Clear</button>
+      </div>
+    </aside>
+  </main>
+
+  <section class="settings">
+    <h2>Device settings</h2>
+    <div class="settings-grid">
+      <label class="field">LED brightness
+        <input type="range" id="brightness" min="0" max="100" step="5">
+        <span id="brightness-value"></span>
+      </label>
+      <label class="field">Colour while pressed
+        <input type="color" id="press-colour">
+      </label>
+      <label class="field">USB port position
+        <select id="rotation">
+          <option value="0">Top</option>
+          <option value="90">Right</option>
+          <option value="180">Bottom</option>
+          <option value="270">Left</option>
+        </select>
+      </label>
+      <label class="field">Start on layer
+        <select id="start-layer"></select>
+      </label>
+      <label class="field row"><input type="checkbox" id="write-firmware" checked> Also write code.py when writing to the Keybow</label>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Changes are kept in this browser automatically. Use Save… to keep a layout as a file.
+  </footer>
+
+  <script src="keys.js"></script>
+  <script src="config.js"></script>
+  <script src="firmware.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
