@@ -13,6 +13,32 @@ the app only needs to be open while you change things.
 - Per-key LED colours, a colour for keys while pressed, and overall brightness.
 - Save and open layouts as `.json` files, so you can keep several and swap between them.
 
+Tested on a real Keybow 2040 running the stock Pimoroni CircuitPython setup, driven from a Mac.
+
+## How it works
+
+There are two halves, and they talk through two files on the CIRCUITPY drive.
+
+1. **The app** (`app/`) is a web page that runs in your browser. Everything you change
+   (keys, layers, colours, settings) is held as one layout, which the page keeps in the
+   browser's storage so it's still there next time you open it.
+2. When you click **Write to Keybow**, the app writes two files to CIRCUITPY:
+   - `keybow_config.json`: your layout.
+   - `code.py`: the Keybow program. It's the same every time, so after the first write
+     only the layout really changes.
+3. **The Keybow** runs CircuitPython, which restarts `code.py` whenever a file on the drive
+   changes. On start, `code.py` reads `keybow_config.json`, lights the keys for the start
+   layer, and then acts as a USB keyboard and media controller. The Mac sees it as an
+   ordinary keyboard, so nothing needs installing and the app can be closed.
+
+While the Keybow runs, it keeps track of the current layer. A "switch to layer" key
+changes it until another switch; a "layer while held" key puts a layer on top until you
+let go, then you're back where you were. Each key press remembers what it sent, so letting
+go always releases the right key even if the layer changed in between. Keys light in
+their layer's colour (or their own colour), layer keys light in the colour of the layer
+they go to, keys set to do nothing stay dark, and any key shows the "colour while pressed"
+while you hold it.
+
 ## What's in here
 
 | Path | What it is |
